@@ -48,14 +48,18 @@ NotificationTemplateConfig
 
 NotificationLogs
 
-| Column Name      | Data Type           | Description                                                                      |
-|------------------|---------------------|----------------------------------------------------------------------------------|
-| log_id           | integer             | Unique identifier for the notification log entry                                   |
-| notification_id  | integer             | Foreign key referencing the Notifications table                                   |
-| user_id          | uuid                | ID of the user receiving the notification                                         |
-| event_id         | integer             | ID of the event associated with the notification                                  |
-| log_type         | character varying   | Type of log entry (e.g., success, failure)                                        |
-| log_message      | text                | Message or details about the notification status or error                          |
-| log_timestamp    | timestamp           | Timestamp for when the log entry was recorded                                      |
+| Column Name | Data Type                | Description                           |
+|-------------|--------------------------|---------------------------------------|
+| id          | uuid                     | Unique identifier (Primary Key)       |
+| status      | boolean                  | Status of the notification            |
+| createdOn   | timestamp with time zone | Timestamp when the record was created |
+| context     | character varying(255)   | Context of the notification           |
+| action      | character varying(255)   | Action associated with the notification |
+| subject     | character varying(255)   | Subject of the notification           |
+| body        | character varying(255)   | Body content of the notification      |
+| type        | character varying(255)   | Type of notification                  |
+| recipient   | character varying(255)   | Recipient of the notification         |
+| error       | character varying(255)   | Error message, if any                 |
+
 
 ![notificationLog](https://github.com/tekdi/notification-microservice/assets/126868748/5291750f-792d-4470-9828-516e53b0c0f8)
