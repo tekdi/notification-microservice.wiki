@@ -2,7 +2,9 @@
 Design and implement a notification service that sends reminders for events to users.
 
 ### Approach
-Notification Scheduler: Implement a scheduler that runs periodically to check for upcoming events and send reminders to users based on their preferences. Notification Methods: Support multiple notification methods such as email, SMS, push notifications, etc., based on user preferences. Additionally we are maintaining logs for success and failure for send notification.
+The Notification Service is designed to efficiently deliver notifications to end users. It supports multiple notification types including SMS, PUSH, and email, ensuring that users are informed promptly and through their preferred communication channel. This service is essential for keeping users engaged and informed about various events and activities within an application or system.
+To send notifications, we first create NotificationAction and NotificationActionTemplate to store notification actions and their template configuration respectively. These maintain details such as title, status, key, types of notification with its configuration [subject,body], created and updated timestamps, and more. Once these are set up, the system can handle notification requests, determine the appropriate adapter to use, log the results, and provide a unified response to the client.
+
 
 ### Solution
 **NotificationTemplate** :This table stores information about notification templates such as title, key, status, createdBy, updatedBy, context, and replacementTags. It's created to manage and organize various notification templates used in the system. Each template has a unique identifier (id) and timestamps (createdOn, updatedOn) to track creation and modification times.
